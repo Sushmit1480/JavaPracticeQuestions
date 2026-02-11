@@ -1,5 +1,7 @@
 package apiStream;
 
+import java.util.Objects;
+
 public class Employee {
 	private int id;
 	private String name;
@@ -49,4 +51,24 @@ public class Employee {
 	public String toString() {
 		return "Employee [id=" + id + ", name=" + name + ", department=" + department + ", salary=" + salary + "]";
 	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(department, id, name, salary);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Employee other = (Employee) obj;
+		return Objects.equals(department, other.department) && id == other.id && Objects.equals(name, other.name)
+				&& Double.doubleToLongBits(salary) == Double.doubleToLongBits(other.salary);
+	}
+	
+	
 }
